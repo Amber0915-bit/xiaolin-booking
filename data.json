@@ -1,0 +1,238 @@
+{
+  "updated_at": "2026-12-28T13:24:03Z",
+  "days": {
+    "2026-12-28": {
+      "groups": [
+        20
+      ],
+      "manual": null
+    },
+    "2026-12-29": {
+      "groups": [
+        6,
+        4,
+        6,
+        2
+      ],
+      "manual": null
+    },
+    "2026-12-30": {
+      "groups": [
+        6,
+        4
+      ],
+      "manual": "full"
+    },
+    "2026-12-31": {
+      "groups": [
+        6,
+        2,
+        6,
+        6,
+        2,
+        3
+      ],
+      "manual": null
+    },
+    "2027-01-01": {
+      "groups": [
+        2,
+        2,
+        4,
+        4,
+        2
+      ],
+      "manual": "full"
+    },
+    "2027-01-02": {
+      "groups": [
+        4,
+        4,
+        8,
+        3,
+        2
+      ],
+      "manual": null
+    },
+    "2027-01-03": {
+      "groups": [
+        3,
+        4,
+        9,
+        3
+      ],
+      "manual": null
+    },
+    "2027-01-04": {
+      "groups": [
+        3
+      ],
+      "manual": null
+    },
+    "2027-01-05": {
+      "groups": [
+        20
+      ],
+      "manual": null
+    },
+    "2027-01-06": {
+      "groups": [
+        10
+      ],
+      "manual": null
+    },
+    "2027-01-07": {
+      "groups": [
+        20,
+        7,
+        2
+      ],
+      "manual": null
+    },
+    "2027-01-08": {
+      "groups": [],
+      "manual": "closed"
+    },
+    "2027-01-09": {
+      "groups": [
+        4,
+        2,
+        6,
+        3
+      ],
+      "manual": null
+    },
+    "2027-01-10": {
+      "groups": [
+        3,
+        7,
+        7
+      ],
+      "manual": null
+    },
+    "2027-01-12": {
+      "groups": [
+        8,
+        4
+      ],
+      "manual": null
+    },
+    "2027-01-13": {
+      "groups": [
+        4
+      ],
+      "manual": null
+    },
+    "2027-01-14": {
+      "groups": [
+        7
+      ],
+      "manual": null
+    },
+    "2027-01-15": {
+      "groups": [
+        20
+      ],
+      "manual": null
+    },
+    "2027-01-16": {
+      "groups": [
+        8,
+        4
+      ],
+      "manual": null
+    },
+    "2027-01-20": {
+      "groups": [
+        2
+      ],
+      "manual": null
+    },
+    "2027-01-22": {
+      "groups": [],
+      "manual": "closed"
+    },
+    "2027-01-23": {
+      "groups": [
+        8,
+        2,
+        12
+      ],
+      "manual": null
+    },
+    "2027-01-24": {
+      "groups": [
+        2,
+        4
+      ],
+      "manual": null
+    },
+    "2027-01-29": {
+      "groups": [
+        4,
+        7
+      ],
+      "manual": null
+    },
+    "2027-01-30": {
+      "groups": [
+        9,
+        12
+      ],
+      "manual": null
+    },
+    "2027-02-03": {
+      "groups": [
+        4,
+        5,
+        7
+      ],
+      "manual": null
+    },
+    "2027-02-05": {
+      "groups": [],
+      "manual": "closed"
+    },
+    "2027-02-06": {
+      "groups": [],
+      "manual": "closed"
+    },
+    "2027-02-08": {
+      "groups": [
+        9
+      ],
+      "manual": null
+    },
+    "2027-02-09": {
+      "groups": [
+        6,
+        4,
+        4
+      ],
+      "manual": null
+    },
+    "2027-02-10": {
+      "groups": [
+        4,
+        2
+      ],
+      "manual": null
+    },
+    "2027-02-18": {
+      "groups": [
+        4
+      ],
+      "manual": null
+    },
+    "2027-02-20": {
+      "groups": [],
+      "manual": "closed"
+    },
+    "2027-02-26": {
+      "groups": [
+        7
+      ],
+      "manual": null
+    }
+  }
+}
