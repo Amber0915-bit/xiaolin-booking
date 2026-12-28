@@ -108,6 +108,61 @@
   .btn-copy{background:transparent; border:1.5px solid var(--accent); color:var(--accent2)}
   .btn-line{background:#06c755; border:none; color:#fff}
   .copied{color:var(--green); font-size:14px; text-align:center; min-height:20px; margin-top:8px}
+  .guide{
+    background:linear-gradient(180deg,#3d2a1c,#33241a); border:1.5px solid var(--accent);
+    border-radius:var(--radius); padding:14px 16px; margin-bottom:16px;
+  }
+  .guide ol{margin:0; padding:0; list-style:none; counter-reset:guide}
+  .guide li{
+    counter-increment:guide; position:relative; padding:7px 0 7px 42px; font-size:15.5px;
+  }
+  .guide li::before{
+    content:counter(guide); position:absolute; left:0; top:5px; width:28px; height:28px;
+    line-height:28px; text-align:center; border-radius:50%;
+    background:var(--accent); color:#1c120a; font-weight:800; font-size:15px;
+  }
+  .guide strong{color:var(--accent2)}
+  .form-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px 16px;
+  }
+  .field{margin-bottom:16px}
+  .field label{display:block; font-size:15px; font-weight:700; margin-bottom:7px; letter-spacing:.04em}
+  .field .sub{color:var(--muted); font-size:13px; font-weight:400}
+  .field input[type="date"], .field select{
+    width:100%; background:var(--bg2); border:1px solid var(--line); color:var(--text);
+    border-radius:12px; padding:13px 12px; font-size:16.5px; font-family:inherit;
+    color-scheme:dark;
+  }
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .stepper{display:flex; align-items:center; gap:8px}
+  .stepper button{
+    appearance:none; width:46px; height:48px; flex:none; border-radius:12px;
+    border:1px solid var(--accent); background:transparent; color:var(--accent2);
+    font-size:22px; cursor:pointer; font-family:inherit; line-height:1;
+  }
+  .stepper button:disabled{opacity:.3; cursor:default}
+  .stepper input{
+    flex:1; min-width:0; text-align:center; background:var(--bg2);
+    border:1px solid var(--line); color:var(--text); border-radius:12px;
+    padding:12px 4px; font-size:18px; font-weight:700; font-family:inherit;
+  }
+  .total-line{
+    text-align:center; font-size:16px; background:var(--bg2); border:1px dashed var(--line);
+    border-radius:12px; padding:11px; margin-bottom:16px;
+  }
+  .total-line strong{color:var(--accent2); font-size:19px}
+  .form-warning{
+    display:none; background:#40231d; border:1px solid var(--red); color:#ffd9d2;
+    border-radius:12px; padding:12px 14px; font-size:15px; margin-bottom:14px;
+  }
+  .form-warning.show{display:block}
+  .preview-label{font-size:15px; font-weight:700; margin-bottom:7px}
+  textarea.template{
+    width:100%; font-family:inherit; color:var(--text); resize:vertical; min-height:132px;
+  }
+  .btn:disabled{opacity:.4; cursor:default}
+  .btn-copy.copied-ok{background:var(--green); border-color:var(--green); color:#10240f}
   footer{margin-top:34px; text-align:center; color:var(--muted); font-size:13px}
   footer .updated{margin-bottom:4px}
   @media (max-width:380px){
@@ -166,7 +221,67 @@
     </div>
   </section>
 
-  <div class="detail" id="detail"></div>
+  <section id="bookingSection">
+    <h2><span class="step">3</span>填寫用餐資訊，複製到 LINE 詢問</h2>
+    <div class="guide">
+      <ol>
+        <li><strong>填好下方資訊</strong>：日期、入座時間、大人與小孩人數都可以自己改。</li>
+        <li>按「<strong>複製訂位訊息</strong>」按鈕，把訊息複製起來。</li>
+        <li>按「<strong>前往 LINE</strong>」，在 LINE 對話框<strong>貼上訊息並傳送</strong>給我們詢問。</li>
+        <li><strong>等店家在 LINE 回覆確認</strong>，才算訂位成功；沒收到回覆不算訂好喔。</li>
+      </ol>
+    </div>
+
+    <div class="form-card">
+      <div class="field">
+        <label for="formDate">用餐日期 <span class="sub">（點上方月曆的日期會自動帶入，也可以自己改；當天不開放訂位）</span></label>
+        <input id="formDate" type="date">
+      </div>
+
+      <div class="field">
+        <label for="formTime">入座時間 <span class="sub">（請選 18:00–19:00 之間）</span></label>
+        <select id="formTime">
+          <option value="18:00">18:00</option>
+          <option value="18:15">18:15</option>
+          <option value="18:30" selected>18:30</option>
+          <option value="18:45">18:45</option>
+          <option value="19:00">19:00</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="formAdults">大人（位）</label>
+          <div class="stepper">
+            <button type="button" id="adultsMinus" aria-label="大人減少">−</button>
+            <input id="formAdults" type="number" inputmode="numeric" min="1" max="24" value="2">
+            <button type="button" id="adultsPlus" aria-label="大人增加">＋</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="formChildren">小孩（位）<span class="sub">也佔位</span></label>
+          <div class="stepper">
+            <button type="button" id="childrenMinus" aria-label="小孩減少">−</button>
+            <input id="formChildren" type="number" inputmode="numeric" min="0" max="23" value="0">
+            <button type="button" id="childrenPlus" aria-label="小孩增加">＋</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="total-line" id="totalLine">共 <strong>2</strong> 位</div>
+
+      <div class="form-warning" id="formWarning"></div>
+
+      <div class="preview-label">訂位訊息預覽（改資訊會即時更新）</div>
+      <textarea class="template" id="templateText" readonly rows="6"></textarea>
+
+      <div class="actions">
+        <button class="btn btn-copy" id="copyBtn" type="button">步驟 2：複製訂位訊息</button>
+        <a class="btn btn-line" id="lineBtn" href="https://lin.ee/qTnjCFSn" target="_blank" rel="noopener">步驟 3：前往 LINE 貼上傳送</a>
+      </div>
+      <div class="copied" id="copiedMsg"></div>
+    </div>
+  </section>
 
   <footer>
     <div class="updated" id="updatedAt">資料更新時間：載入中…</div>
@@ -254,10 +369,42 @@ function dayStatus(dayData, party) {
   return "full";
 }
 
+var WEEK_NAMES = ["日", "一", "二", "三", "四", "五", "六"];
+
+/* "YYYY-MM-DD" → "2027 年 1 月 2 日（星期六）" */
+function prettyDateKey(key) {
+  var p = key.split("-").map(Number);
+  var dow = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+  return p[0] + " 年 " + p[1] + " 月 " + p[2] + " 日（星期" + WEEK_NAMES[dow] + "）";
+}
+
+/*
+ * 檢查訂位日期是否可產生訊息：
+ * 回傳 null（可以）/ "empty"（未選）/ "past"（過去）/ "today"（當天不開放）
+ * todayKey 為台北當天日期 "YYYY-MM-DD"
+ */
+function bookingDateBlock(dateKey, todayKey) {
+  if (!dateKey) return "empty";
+  if (dateKey < todayKey) return "past";
+  if (dateKey === todayKey) return "today";
+  return null;
+}
+
+/* 組裝要複製到 LINE 的訂位訊息 */
+function buildBookingMessage(info) {
+  var total = info.adults + info.children;
+  return "您好，我想詢問訂位：\n" +
+    "日期：" + prettyDateKey(info.dateKey) + "\n" +
+    "入座時間：" + info.time + "\n" +
+    "人數：大人 " + info.adults + " 位、小孩 " + info.children + " 位，共 " + total + " 位（小朋友已算入）\n" +
+    "我了解月曆僅供參考，實際是否有位以 LINE 回覆確認為準，未收到回覆確認不算訂位成功。";
+}
+
 /* ===== 以下為畫面邏輯 ===== */
 if (typeof document !== "undefined") {
   var state = {
     party: 2,
+    adults: 2, children: 0, time: "18:30",
     data: { updated_at: null, days: {} },
     viewYear: null, viewMonth: null,   /* viewMonth: 0-11 */
     selected: null                     /* "YYYY-MM-DD" */
@@ -272,16 +419,26 @@ if (typeof document !== "undefined") {
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function dateKey(y, m, d) { return y + "-" + pad(m + 1) + "-" + pad(d); }
-  var WEEK = ["日", "一", "二", "三", "四", "五", "六"];
-  function prettyDate(key) {
-    var p = key.split("-").map(Number);
-    var dow = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
-    return p[0] + " 年 " + p[1] + " 月 " + p[2] + " 日（星期" + WEEK[dow] + "）";
-  }
+  function prettyDate(key) { return prettyDateKey(key); }
 
   function monthOffset() {
     var t = todayTaipei().split("-").map(Number);
     return (state.viewYear - t[0]) * 12 + (state.viewMonth - (t[1] - 1));
+  }
+
+  /* 由總人數回推大人/小孩（保留小孩數，至少 1 位大人） */
+  function syncAdultsChildrenFromParty() {
+    if (state.children >= state.party) state.children = Math.max(0, state.party - 1);
+    state.adults = state.party - state.children;
+  }
+  /* 由大人/小孩更新總人數，月曆判斷跟著變 */
+  function syncPartyFromAdultsChildren() {
+    state.party = state.adults + state.children;
+  }
+  function setParty(n) {
+    state.party = n;
+    syncAdultsChildrenFromParty();
+    renderParty(); renderCalendar(); renderForm();
   }
 
   function renderParty() {
@@ -294,9 +451,8 @@ if (typeof document !== "undefined") {
         btn.className = "party-btn" + (state.party === n ? " active" : "");
         btn.innerHTML = n + "<small>位</small>";
         btn.addEventListener("click", function () {
-          state.party = n;
           document.getElementById("partyCustomBtn").classList.remove("active");
-          renderParty(); renderCalendar(); renderDetail();
+          setParty(n);
         });
         grid.appendChild(btn);
       })(n);
@@ -342,8 +498,8 @@ if (typeof document !== "undefined") {
         } else {
           btn.addEventListener("click", function () {
             state.selected = key;
-            renderCalendar(); renderDetail();
-            document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+            renderCalendar(); renderForm();
+            document.getElementById("bookingSection").scrollIntoView({ behavior: "smooth", block: "start" });
           });
         }
         box.appendChild(btn);
@@ -351,57 +507,88 @@ if (typeof document !== "undefined") {
     }
   }
 
-  function renderDetail() {
-    var box = document.getElementById("detail");
-    var key = state.selected;
-    if (!key) { box.className = "detail"; box.innerHTML = ""; return; }
-    var st = statusOf(key);
-    box.className = "detail show";
-    if (st === "today") {
-      box.innerHTML =
-        "<h3>" + prettyDate(key) + "</h3>" +
-        "<p><strong>當天不開放訂位。</strong></p>" +
-        "<p>我們不接受當天訂位，請選擇之後的日期詢問，謝謝配合。</p>";
-      return;
-    }
-    if (st === "full" || st === "closed") {
-      box.innerHTML =
-        "<h3>" + prettyDate(key) + "</h3>" +
-        "<p>這天目前顯示「" + (st === "full" ? "額滿" : "公休") + "」（以 " + state.party + " 位查詢）。</p>" +
-        "<p>可以換個日期或調整人數再看看；實際狀況仍以 LINE 回覆為準。</p>";
-      return;
-    }
-    var template =
-      "您好，我想詢問訂位：\n" +
-      "日期：" + prettyDate(key) + "\n" +
-      "人數：" + state.party + " 位（小朋友已算入）\n" +
-      "我了解月曆僅供參考，實際是否有位以 LINE 回覆確認為準，未收到回覆確認不算訂位成功。";
-    box.innerHTML =
-      "<h3>" + prettyDate(key) + "・" + state.party + " 位</h3>" +
-      "<p>這天目前<strong>可詢問（待 LINE 確認）</strong>。複製下面的訊息，傳到我們的 LINE，我們確認後會回覆你。</p>" +
-      '<div class="template" id="templateText"></div>' +
-      '<div class="actions">' +
-      '<button class="btn btn-copy" id="copyBtn" type="button">複製訂位訊息</button>' +
-      '<a class="btn btn-line" href="' + LINE_URL + '" target="_blank" rel="noopener">用 LINE 訂位</a>' +
-      "</div>" +
-      '<div class="copied" id="copiedMsg"></div>';
-    document.getElementById("templateText").textContent = template;
-    document.getElementById("copyBtn").addEventListener("click", function () {
-      function done() { document.getElementById("copiedMsg").textContent = "已複製！貼到 LINE 傳給我們就可以囉。"; }
-      function fallback() {
-        var ta = document.createElement("textarea");
-        ta.value = template;
-        ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); done(); }
-        catch (e) { document.getElementById("copiedMsg").textContent = "複製失敗，請長按上方訊息手動複製。"; }
-        document.body.removeChild(ta);
+  var copyResetTimer = null;
+
+  function renderForm() {
+    var dateInput = document.getElementById("formDate");
+    var timeSelect = document.getElementById("formTime");
+    var adultsInput = document.getElementById("formAdults");
+    var childrenInput = document.getElementById("formChildren");
+    var warning = document.getElementById("formWarning");
+    var preview = document.getElementById("templateText");
+    var copyBtn = document.getElementById("copyBtn");
+
+    if (document.activeElement !== dateInput) dateInput.value = state.selected || "";
+    timeSelect.value = state.time;
+    if (document.activeElement !== adultsInput) adultsInput.value = state.adults;
+    if (document.activeElement !== childrenInput) childrenInput.value = state.children;
+    document.getElementById("adultsMinus").disabled = state.adults <= 1;
+    document.getElementById("childrenMinus").disabled = state.children <= 0;
+    document.getElementById("adultsPlus").disabled = state.party >= 24;
+    document.getElementById("childrenPlus").disabled = state.party >= 24;
+    document.getElementById("totalLine").innerHTML =
+      "大人 " + state.adults + " 位 ＋ 小孩 " + state.children + " 位 ＝ 共 <strong>" + state.party + "</strong> 位";
+
+    var block = bookingDateBlock(state.selected, todayTaipei());
+    var warnText = "";
+    if (block === "empty") {
+      warnText = "請先在上方月曆點一個「可詢問」的日期，或在這裡選用餐日期。";
+    } else if (block === "today") {
+      warnText = "當天不開放訂位。我們不接受當天訂位，請選擇之後的日期詢問，謝謝配合。";
+    } else if (block === "past") {
+      warnText = "這個日期已經過去了，請選擇之後的日期。";
+    } else {
+      var st = statusOf(state.selected);
+      if (st === "full") {
+        warnText = prettyDate(state.selected) + " 以 " + state.party + " 位查詢目前顯示「額滿」。請換個日期或調整人數；實際狀況仍以 LINE 回覆為準。";
+      } else if (st === "closed") {
+        warnText = prettyDate(state.selected) + " 是公休日，請換個日期詢問。";
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(template).then(done, fallback);
-      } else { fallback(); }
-    });
+    }
+
+    if (warnText) {
+      warning.textContent = warnText;
+      warning.className = "form-warning show";
+      preview.value = "（選好可詢問的日期後，這裡會自動產生要複製到 LINE 的訂位訊息）";
+      copyBtn.disabled = true;
+    } else {
+      warning.textContent = "";
+      warning.className = "form-warning";
+      preview.value = buildBookingMessage({
+        dateKey: state.selected, time: state.time,
+        adults: state.adults, children: state.children
+      });
+      copyBtn.disabled = false;
+    }
+  }
+
+  function copyTemplate() {
+    var template = document.getElementById("templateText").value;
+    var copyBtn = document.getElementById("copyBtn");
+    var msg = document.getElementById("copiedMsg");
+    function done() {
+      copyBtn.textContent = "已複製，請貼到 LINE";
+      copyBtn.classList.add("copied-ok");
+      msg.textContent = "複製成功！接著按「前往 LINE」，在對話框貼上訊息傳送給我們。";
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(function () {
+        copyBtn.textContent = "步驟 2：複製訂位訊息";
+        copyBtn.classList.remove("copied-ok");
+      }, 4000);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = template;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { msg.textContent = "複製失敗，請長按上方訊息手動複製，再貼到 LINE。"; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(template).then(done, fallback);
+    } else { fallback(); }
   }
 
   function renderUpdated() {
@@ -418,7 +605,7 @@ if (typeof document !== "undefined") {
   function init() {
     var t = todayTaipei().split("-").map(Number);
     state.viewYear = t[0]; state.viewMonth = t[1] - 1;
-    renderParty(); renderCalendar();
+    renderParty(); renderCalendar(); renderForm();
 
     document.getElementById("prevMonth").addEventListener("click", function () {
       state.viewMonth--;
@@ -433,16 +620,54 @@ if (typeof document !== "undefined") {
     document.getElementById("partyCustomBtn").addEventListener("click", function () {
       var v = parseInt(document.getElementById("partyCustom").value, 10);
       if (!v || v < 13) { alert("請輸入 13 位以上的人數（小朋友也佔位）。"); return; }
-      state.party = v;
       this.classList.add("active");
-      renderParty(); renderCalendar(); renderDetail();
+      setParty(Math.min(v, 24));
     });
+
+    /* ===== 用餐資訊表單 ===== */
+    document.getElementById("formDate").addEventListener("change", function () {
+      state.selected = this.value || null;
+      if (state.selected) {
+        var p = state.selected.split("-").map(Number);
+        var t2 = todayTaipei().split("-").map(Number);
+        var offset = (p[0] - t2[0]) * 12 + (p[1] - t2[1]);
+        if (offset >= MIN_MONTH_OFFSET && offset <= MAX_MONTH_OFFSET) {
+          state.viewYear = p[0]; state.viewMonth = p[1] - 1;
+        }
+      }
+      renderCalendar(); renderForm();
+    });
+    document.getElementById("formTime").addEventListener("change", function () {
+      state.time = this.value;
+      renderForm();
+    });
+    function bindStepper(minusId, plusId, inputId, key, min) {
+      function apply(v) {
+        if (isNaN(v)) v = min;
+        v = Math.max(min, Math.min(v, 24));
+        state[key] = v;
+        if (state.adults + state.children > 24) {
+          state[key] = 24 - (key === "adults" ? state.children : state.adults);
+        }
+        syncPartyFromAdultsChildren();
+        document.getElementById("partyCustomBtn").classList.toggle("active", state.party >= 13);
+        renderParty(); renderCalendar(); renderForm();
+      }
+      document.getElementById(minusId).addEventListener("click", function () { apply(state[key] - 1); });
+      document.getElementById(plusId).addEventListener("click", function () { apply(state[key] + 1); });
+      document.getElementById(inputId).addEventListener("change", function () {
+        apply(parseInt(this.value, 10));
+      });
+    }
+    bindStepper("adultsMinus", "adultsPlus", "formAdults", "adults", 1);
+    bindStepper("childrenMinus", "childrenPlus", "formChildren", "children", 0);
+    document.getElementById("copyBtn").addEventListener("click", copyTemplate);
 
     fetch("data.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         state.data = { updated_at: data.updated_at || null, days: data.days || {} };
-        renderCalendar(); renderDetail(); renderUpdated();
+        renderCalendar(); renderForm(); renderUpdated();
       })
       .catch(function () {
         document.getElementById("updatedAt").textContent = "資料更新時間：暫時無法載入，請以 LINE 回覆為準";
