@@ -40,25 +40,6 @@
     background:var(--accent); color:#fff; border-radius:50%; font-size:14px; margin-right:8px; vertical-align:-4px;
   }
   .hint{color:var(--muted); font-size:13.5px; margin:-4px 0 10px}
-  .party-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:8px}
-  .party-btn{
-    appearance:none; border:1px solid var(--line); background:var(--card); color:var(--text);
-    border-radius:12px; padding:12px 0; font-size:16px; cursor:pointer; font-family:inherit;
-  }
-  .party-btn small{display:block; font-size:11px; color:var(--muted)}
-  .party-btn.active{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700}
-  .party-btn.active small{color:#ffe3c7}
-  .party-custom{display:flex; gap:8px; margin-top:10px; align-items:center}
-  .party-custom label{font-size:14.5px; color:var(--muted); white-space:nowrap}
-  .party-custom input{
-    flex:1; width:100%; max-width:100%; min-width:0; background:var(--card); border:1px solid var(--line); color:var(--text);
-    border-radius:12px; padding:11px 12px; font-size:16px; font-family:inherit;
-  }
-  .party-custom button{
-    appearance:none; border:1px solid var(--accent); background:transparent; color:var(--accent2);
-    border-radius:12px; padding:11px 18px; font-size:15px; cursor:pointer; font-family:inherit; white-space:nowrap;
-  }
-  .party-custom button.active{background:var(--accent); color:#fff; font-weight:700}
   .cal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
   .cal-title{font-size:19px; font-weight:700; letter-spacing:.06em}
   .nav-btn{
@@ -192,7 +173,6 @@
   footer{margin-top:34px; text-align:center; color:var(--muted); font-size:13px}
   footer .updated{margin-bottom:4px}
   @media (max-width:380px){
-    .party-grid{grid-template-columns:repeat(4,1fr)}
     .day{min-height:58px}
     .day .tag{font-size:10px}
   }
@@ -218,18 +198,34 @@
   </div>
 
   <section>
-    <h2><span class="step">1</span>選擇用餐人數</h2>
-    <p class="hint">小朋友也佔位，請把小朋友一起算進人數裡。</p>
-    <div class="party-grid" id="partyGrid"></div>
-    <div class="party-custom">
-      <label for="partyCustom">13 位以上</label>
-      <input id="partyCustom" type="number" inputmode="numeric" min="13" max="24" placeholder="輸入人數">
-      <button id="partyCustomBtn" type="button">確定</button>
+    <h2><span class="step">1</span>選擇大人與小孩人數</h2>
+    <p class="hint">小朋友也佔位，請把小朋友一起算進人數裡；人數只要在這裡選一次就好。</p>
+    <div class="form-card">
+      <div class="field-row">
+        <div class="field">
+          <label for="formAdults">大人（位）</label>
+          <div class="stepper">
+            <button type="button" id="adultsMinus" aria-label="大人減少">−</button>
+            <input id="formAdults" type="number" inputmode="numeric" min="1" max="24" value="2">
+            <button type="button" id="adultsPlus" aria-label="大人增加">＋</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="formChildren">小孩（位）<span class="sub">也佔位</span></label>
+          <div class="stepper">
+            <button type="button" id="childrenMinus" aria-label="小孩減少">−</button>
+            <input id="formChildren" type="number" inputmode="numeric" min="0" max="23" value="0">
+            <button type="button" id="childrenPlus" aria-label="小孩增加">＋</button>
+          </div>
+        </div>
+      </div>
+      <div class="total-line" id="totalLine" style="margin-bottom:0">共 <strong>2</strong> 位</div>
     </div>
   </section>
 
   <section>
-    <h2><span class="step">2</span>查看哪幾天可以詢問</h2>
+    <h2><span class="step">2</span>看月曆，選擇用餐日期</h2>
+    <p class="hint">月曆會依上方總人數顯示哪幾天可以詢問；改人數，月曆會馬上更新。</p>
     <div class="cal-head">
       <button class="nav-btn" id="prevMonth" type="button" aria-label="上個月">‹</button>
       <div class="cal-title" id="calTitle"></div>
@@ -251,7 +247,7 @@
     <h2><span class="step">3</span>填寫用餐資訊，複製到 LINE 詢問</h2>
     <div class="guide">
       <ol>
-        <li><strong>填好下方資訊</strong>：日期、入座時間、大人與小孩人數、姓名與聯絡電話都可以自己改，並<strong>勾選確認事項</strong>。</li>
+        <li><strong>填好下方資訊</strong>：確認日期、選入座時間、填姓名與聯絡電話，並<strong>勾選確認事項</strong>（人數已在步驟 1 選好）。</li>
         <li>按「<strong>複製訂位訊息</strong>」按鈕，把訊息複製起來。</li>
         <li>按「<strong>前往 LINE</strong>」，在 LINE 對話框<strong>貼上訊息並傳送</strong>給我們詢問。</li>
         <li><strong>等店家在 LINE 回覆確認</strong>，才算訂位成功；沒收到回覆不算訂好喔。</li>
@@ -275,24 +271,6 @@
         </select>
       </div>
 
-      <div class="field-row">
-        <div class="field">
-          <label for="formAdults">大人（位）</label>
-          <div class="stepper">
-            <button type="button" id="adultsMinus" aria-label="大人減少">−</button>
-            <input id="formAdults" type="number" inputmode="numeric" min="1" max="24" value="2">
-            <button type="button" id="adultsPlus" aria-label="大人增加">＋</button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="formChildren">小孩（位）<span class="sub">也佔位</span></label>
-          <div class="stepper">
-            <button type="button" id="childrenMinus" aria-label="小孩減少">−</button>
-            <input id="formChildren" type="number" inputmode="numeric" min="0" max="23" value="0">
-            <button type="button" id="childrenPlus" aria-label="小孩增加">＋</button>
-          </div>
-        </div>
-      </div>
 
       <div class="field-row">
         <div class="field">
@@ -306,8 +284,6 @@
       </div>
       <p class="privacy-note">姓名與電話只會出現在您複製的訊息裡，不會傳送或儲存在這個網站。</p>
 
-      <div class="total-line" id="totalLine">共 <strong>2</strong> 位</div>
-
       <div class="form-warning" id="formWarning"></div>
 
       <div class="preview-label">訂位訊息預覽（改資訊會即時更新）</div>
@@ -320,8 +296,8 @@
       <div class="confirm-hint" id="agreeHint">請先勾選上方確認事項，才能複製訊息或前往 LINE。</div>
 
       <div class="actions">
-        <button class="btn btn-copy" id="copyBtn" type="button">步驟 2：複製訂位訊息</button>
-        <a class="btn btn-line" id="lineBtn" href="https://lin.ee/qTnjCFSn" target="_blank" rel="noopener">步驟 3：前往 LINE 貼上傳送</a>
+        <button class="btn btn-copy" id="copyBtn" type="button">複製訂位訊息</button>
+        <a class="btn btn-line" id="lineBtn" href="https://lin.ee/qTnjCFSn" target="_blank" rel="noopener">前往 LINE 貼上傳送</a>
       </div>
       <div class="copied" id="copiedMsg"></div>
     </div>
@@ -432,39 +408,11 @@ if (typeof document !== "undefined") {
     return (state.viewYear - t[0]) * 12 + (state.viewMonth - (t[1] - 1));
   }
 
-  /* 由總人數回推大人/小孩（保留小孩數，至少 1 位大人） */
-  function syncAdultsChildrenFromParty() {
-    if (state.children >= state.party) state.children = Math.max(0, state.party - 1);
-    state.adults = state.party - state.children;
-  }
+  /* 由大人/小孩更新總人數（人數單一來源：步驟1的大人＋小孩） */
   /* 由大人/小孩更新總人數，月曆判斷跟著變 */
   function syncPartyFromAdultsChildren() {
     state.party = state.adults + state.children;
   }
-  function setParty(n) {
-    state.party = n;
-    syncAdultsChildrenFromParty();
-    renderParty(); renderCalendar(); renderForm();
-  }
-
-  function renderParty() {
-    var grid = document.getElementById("partyGrid");
-    grid.innerHTML = "";
-    for (var n = 2; n <= 12; n++) {
-      (function (n) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "party-btn" + (state.party === n ? " active" : "");
-        btn.innerHTML = n + "<small>位</small>";
-        btn.addEventListener("click", function () {
-          document.getElementById("partyCustomBtn").classList.remove("active");
-          setParty(n);
-        });
-        grid.appendChild(btn);
-      })(n);
-    }
-  }
-
   function statusOf(key) {
     var today = todayTaipei();
     if (key < today) return "past";
@@ -603,7 +551,7 @@ if (typeof document !== "undefined") {
       msg.textContent = "複製成功！接著按「前往 LINE」，在對話框貼上訊息傳送給我們。";
       if (copyResetTimer) clearTimeout(copyResetTimer);
       copyResetTimer = setTimeout(function () {
-        copyBtn.textContent = "步驟 2：複製訂位訊息";
+        copyBtn.textContent = "複製訂位訊息";
         copyBtn.classList.remove("copied-ok");
       }, 4000);
     }
@@ -636,7 +584,7 @@ if (typeof document !== "undefined") {
   function init() {
     var t = todayTaipei().split("-").map(Number);
     state.viewYear = t[0]; state.viewMonth = t[1] - 1;
-    renderParty(); renderCalendar(); renderForm();
+    renderCalendar(); renderForm();
 
     document.getElementById("prevMonth").addEventListener("click", function () {
       state.viewMonth--;
@@ -647,12 +595,6 @@ if (typeof document !== "undefined") {
       state.viewMonth++;
       if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear++; }
       renderCalendar();
-    });
-    document.getElementById("partyCustomBtn").addEventListener("click", function () {
-      var v = parseInt(document.getElementById("partyCustom").value, 10);
-      if (!v || v < 13) { alert("請輸入 13 位以上的人數（小朋友也佔位）。"); return; }
-      this.classList.add("active");
-      setParty(Math.min(v, 24));
     });
 
     /* ===== 用餐資訊表單 ===== */
@@ -681,8 +623,7 @@ if (typeof document !== "undefined") {
           state[key] = 24 - (key === "adults" ? state.children : state.adults);
         }
         syncPartyFromAdultsChildren();
-        document.getElementById("partyCustomBtn").classList.toggle("active", state.party >= 13);
-        renderParty(); renderCalendar(); renderForm();
+        renderCalendar(); renderForm();
       }
       document.getElementById(minusId).addEventListener("click", function () { apply(state[key] - 1); });
       document.getElementById(plusId).addEventListener("click", function () { apply(state[key] + 1); });
