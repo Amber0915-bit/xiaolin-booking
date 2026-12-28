@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>曉璘碳烤｜附近停車場</title>
-<meta name="description" content="曉璘碳烤附近停車場資訊：海安路地下停車場、西門圓環停車場，含費率與 Google 地圖導航。">
+<meta name="description" content="曉璘碳烤附近停車場資訊：海安路地下停車場、西門圓環停車場、俥亭停車場（公園南路場），含步行時間、費率與 Google 地圖導航。">
 <style>
   :root{
     --bg:#faf6f0; --bg2:#ffffff; --card:#ffffff; --card2:#fff1e0;
@@ -40,7 +40,13 @@
     font-size:13px; border-radius:999px; padding:3px 12px; margin-bottom:10px; letter-spacing:.08em;
   }
   .park-card h2{margin:0 0 4px; font-size:22px; letter-spacing:.06em}
-  .park-card .addr{color:var(--muted); font-size:14.5px; margin:0 0 14px}
+  .park-card .addr{color:var(--muted); font-size:14.5px; margin:0 0 10px; overflow-wrap:break-word}
+  .walk{
+    display:inline-block; max-width:100%; background:#eaf4ea; color:#1e6b30;
+    border:1px solid #bcd8bc; font-weight:800; font-size:15px;
+    border-radius:999px; padding:5px 14px; margin:0 0 14px; letter-spacing:.04em;
+  }
+  .walk-note{display:block; font-size:13px; font-weight:400; color:#4c6b4c; margin-top:2px}
   .info{list-style:none; margin:0 0 6px; padding:0}
   .info li{
     display:flex; gap:10px; padding:9px 0; border-top:1px dashed var(--line); font-size:15.5px;
@@ -82,6 +88,7 @@
       <span class="badge">推薦首選</span>
       <h2>海安路地下停車場</h2>
       <p class="addr">台南市中西區海安路一段188號 B1–B2</p>
+      <p class="walk">🚶 步行到店約 5 分鐘（約 350 公尺）<span class="walk-note">從民生路口出口步行，出口不同時間略有差異</span></p>
       <ul class="info">
         <li><span class="k">營業時間</span><span class="v">24 小時營業</span></li>
         <li><span class="k">車位</span><span class="v">約 933 個小型車位，限高 2.1 公尺</span></li>
@@ -97,6 +104,7 @@
     <article class="park-card">
       <h2>西門圓環停車場</h2>
       <p class="addr">台南市中西區西門圓環（路邊停車格，圓環四面皆可停）</p>
+      <p class="walk">🚶 步行到店約 3 分鐘（約 190 公尺）</p>
       <ul class="info">
         <li><span class="k">收費時間</span><span class="v">08:00–22:00</span></li>
         <li><span class="k">費率</span><span class="v">第一小時 20 元、第二小時起每小時 30 元<br>22:00 後至隔日 08:00 免費</span></li>
@@ -106,6 +114,18 @@
       </div>
       <div class="actions">
         <a class="btn btn-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A5%BF%E9%96%80%E5%9C%93%E7%92%B0%E5%81%9C%E8%BB%8A%E5%A0%B4+%E5%8F%B0%E5%8D%97" target="_blank" rel="noopener">Google 地圖導航</a>
+      </div>
+    </article>
+
+    <article class="park-card">
+      <h2>俥亭停車場（公園南路場）</h2>
+      <p class="addr">台南市北區公園南路390號</p>
+      <p class="walk">🚶 步行到店約 8 分鐘（約 500 公尺）</p>
+      <ul class="info">
+        <li><span class="k">費率</span><span class="v">收費以現場公告為準</span></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-nav" href="https://maps.app.goo.gl/8EvhRVK4mqVQFUyT7?g_st=ic" target="_blank" rel="noopener">Google 地圖導航</a>
       </div>
     </article>
   </section>
