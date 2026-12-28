@@ -14,6 +14,8 @@
     --radius:16px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{overflow-x:hidden; max-width:100%}
+  input,select,textarea{box-sizing:border-box; max-width:100%; min-width:0}
   body{
     margin:0; font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
     background:radial-gradient(120% 60% at 50% 0%, #fdeeda 0%, var(--bg) 55%) fixed, var(--bg);
@@ -49,7 +51,7 @@
   .party-custom{display:flex; gap:8px; margin-top:10px; align-items:center}
   .party-custom label{font-size:14.5px; color:var(--muted); white-space:nowrap}
   .party-custom input{
-    flex:1; min-width:0; background:var(--card); border:1px solid var(--line); color:var(--text);
+    flex:1; width:100%; max-width:100%; min-width:0; background:var(--card); border:1px solid var(--line); color:var(--text);
     border-radius:12px; padding:11px 12px; font-size:16px; font-family:inherit;
   }
   .party-custom button{
@@ -129,15 +131,21 @@
     background:var(--card); border:1px solid var(--line); box-shadow:0 2px 12px rgba(150,100,50,.07);
     border-radius:var(--radius); padding:18px 16px;
   }
-  .field{margin-bottom:16px}
+  .field{margin-bottom:16px; min-width:0}
   .field label{display:block; font-size:15px; font-weight:700; margin-bottom:7px; letter-spacing:.04em}
   .field .sub{color:var(--muted); font-size:13px; font-weight:400}
-  .field input[type="date"], .field select{
-    width:100%; background:var(--bg2); border:1px solid var(--line); color:var(--text);
+  .field input[type="date"], .field input[type="text"], .field input[type="tel"], .field select{
+    display:block; width:100%; max-width:100%; min-width:0;
+    -webkit-appearance:none; appearance:none;
+    background:var(--bg2); border:1px solid var(--line); color:var(--text);
     border-radius:12px; padding:13px 12px; font-size:16.5px; font-family:inherit;
     color-scheme:light;
   }
-  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .field input[type="date"]{text-align:left}
+  .field input[type="date"]::-webkit-date-and-time-value{text-align:left; margin:0}
+  .field input[type="date"]::-webkit-calendar-picker-indicator{margin:0; padding:0}
+  .field-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px}
+  .field-row>*{min-width:0}
   .stepper{display:flex; align-items:center; gap:8px}
   .stepper button{
     appearance:none; width:46px; height:48px; flex:none; border-radius:12px;
@@ -146,7 +154,7 @@
   }
   .stepper button:disabled{opacity:.3; cursor:default}
   .stepper input{
-    flex:1; min-width:0; text-align:center; background:var(--bg2);
+    flex:1; width:100%; max-width:100%; min-width:0; text-align:center; background:var(--bg2);
     border:1px solid var(--line); color:var(--text); border-radius:12px;
     padding:12px 4px; font-size:18px; font-weight:700; font-family:inherit;
   }
@@ -160,9 +168,11 @@
     border-radius:12px; padding:12px 14px; font-size:15px; margin-bottom:14px;
   }
   .form-warning.show{display:block}
+  .privacy-note{color:var(--muted); font-size:13px; margin:-6px 0 16px}
   .preview-label{font-size:15px; font-weight:700; margin-bottom:7px}
   textarea.template{
-    width:100%; font-family:inherit; color:var(--text); resize:vertical; min-height:132px;
+    display:block; width:100%; max-width:100%; min-width:0;
+    font-family:inherit; color:var(--text); resize:vertical; min-height:132px;
   }
   .btn:disabled{opacity:.4; cursor:default}
   .btn-copy.copied-ok{background:var(--green); border-color:var(--green); color:#fff}
@@ -228,7 +238,7 @@
     <h2><span class="step">3</span>填寫用餐資訊，複製到 LINE 詢問</h2>
     <div class="guide">
       <ol>
-        <li><strong>填好下方資訊</strong>：日期、入座時間、大人與小孩人數都可以自己改。</li>
+        <li><strong>填好下方資訊</strong>：日期、入座時間、大人與小孩人數、姓名與聯絡電話都可以自己改。</li>
         <li>按「<strong>複製訂位訊息</strong>」按鈕，把訊息複製起來。</li>
         <li>按「<strong>前往 LINE</strong>」，在 LINE 對話框<strong>貼上訊息並傳送</strong>給我們詢問。</li>
         <li><strong>等店家在 LINE 回覆確認</strong>，才算訂位成功；沒收到回覆不算訂好喔。</li>
@@ -270,6 +280,18 @@
           </div>
         </div>
       </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="formName">姓名</label>
+          <input id="formName" type="text" autocomplete="name" placeholder="例：王小明">
+        </div>
+        <div class="field">
+          <label for="formPhone">聯絡電話</label>
+          <input id="formPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：0912-345-678">
+        </div>
+      </div>
+      <p class="privacy-note">姓名與電話只會出現在您複製的訊息裡，不會傳送或儲存在這個網站。</p>
 
       <div class="total-line" id="totalLine">共 <strong>2</strong> 位</div>
 
@@ -335,10 +357,25 @@ function bookingDateBlock(dateKey, todayKey) {
   return null;
 }
 
+/*
+ * 檢查姓名與聯絡電話：
+ * 回傳 null（可以）/ "empty"（未填）/ "phone"（電話格式不符）
+ * 電話寬鬆檢查：允許數字、-、空格、+，數字至少 8 碼
+ */
+function contactBlock(name, phone) {
+  var n = (name || "").trim();
+  var p = (phone || "").trim();
+  if (!n || !p) return "empty";
+  if (!/^\+?[0-9\s-]+$/.test(p) || p.replace(/\D/g, "").length < 8) return "phone";
+  return null;
+}
+
 /* 組裝要複製到 LINE 的訂位訊息 */
 function buildBookingMessage(info) {
   var total = info.adults + info.children;
   return "您好，我想詢問訂位：\n" +
+    "姓名：" + ((info.name || "").trim() || "（未填）") + "\n" +
+    "聯絡電話：" + ((info.phone || "").trim() || "（未填）") + "\n" +
     "日期：" + prettyDateKey(info.dateKey) + "\n" +
     "入座時間：" + info.time + "\n" +
     "人數：大人 " + info.adults + " 位、小孩 " + info.children + " 位，共 " + total + " 位（小朋友已算入）\n" +
@@ -349,7 +386,7 @@ function buildBookingMessage(info) {
 if (typeof document !== "undefined") {
   var state = {
     party: 2,
-    adults: 2, children: 0, time: "18:30",
+    adults: 2, children: 0, time: "18:30", name: "", phone: "",
     data: { updated_at: null, days: {} },
     viewYear: null, viewMonth: null,   /* viewMonth: 0-11 */
     selected: null                     /* "YYYY-MM-DD" */
@@ -475,36 +512,49 @@ if (typeof document !== "undefined") {
       "大人 " + state.adults + " 位 ＋ 小孩 " + state.children + " 位 ＝ 共 <strong>" + state.party + "</strong> 位";
 
     var block = bookingDateBlock(state.selected, todayTaipei());
-    var warnText = "";
+    var dateWarn = "";
     if (block === "empty") {
-      warnText = "請先在上方月曆點一個「可詢問」的日期，或在這裡選用餐日期。";
+      dateWarn = "請先在上方月曆點一個「可詢問」的日期，或在這裡選用餐日期。";
     } else if (block === "today") {
-      warnText = "當天不開放訂位。我們不接受當天訂位，請選擇之後的日期詢問，謝謝配合。";
+      dateWarn = "當天不開放訂位。我們不接受當天訂位，請選擇之後的日期詢問，謝謝配合。";
     } else if (block === "past") {
-      warnText = "這個日期已經過去了，請選擇之後的日期。";
+      dateWarn = "這個日期已經過去了，請選擇之後的日期。";
     } else {
       var st = statusOf(state.selected);
       if (st === "full") {
-        warnText = prettyDate(state.selected) + " 以 " + state.party + " 位查詢目前顯示「客滿」。請換個日期或調整人數；實際狀況仍以 LINE 回覆為準。";
+        dateWarn = prettyDate(state.selected) + " 以 " + state.party + " 位查詢目前顯示「客滿」。請換個日期或調整人數；實際狀況仍以 LINE 回覆為準。";
       } else if (st === "closed") {
-        warnText = prettyDate(state.selected) + " 是公休日，請換個日期詢問。";
+        dateWarn = prettyDate(state.selected) + " 是公休日，請換個日期詢問。";
       }
     }
+    var contact = contactBlock(state.name, state.phone);
+    var contactWarn = "";
+    if (contact === "empty") {
+      contactWarn = "請填寫姓名與聯絡電話，填好後才能複製訂位訊息。";
+    } else if (contact === "phone") {
+      contactWarn = "聯絡電話格式好像不太對，請確認後重新填寫（至少 8 碼數字）。";
+    }
+    var warns = [];
+    if (dateWarn) warns.push(dateWarn);
+    if (contactWarn) warns.push(contactWarn);
 
-    if (warnText) {
-      warning.textContent = warnText;
+    if (warns.length) {
+      warning.textContent = warns.join(" ");
       warning.className = "form-warning show";
-      preview.value = "（選好可詢問的日期後，這裡會自動產生要複製到 LINE 的訂位訊息）";
-      copyBtn.disabled = true;
     } else {
       warning.textContent = "";
       warning.className = "form-warning";
+    }
+    if (dateWarn) {
+      preview.value = "（選好可詢問的日期後，這裡會自動產生要複製到 LINE 的訂位訊息）";
+    } else {
       preview.value = buildBookingMessage({
         dateKey: state.selected, time: state.time,
-        adults: state.adults, children: state.children
+        adults: state.adults, children: state.children,
+        name: state.name, phone: state.phone
       });
-      copyBtn.disabled = false;
     }
+    copyBtn.disabled = warns.length > 0;
   }
 
   function copyTemplate() {
@@ -606,6 +656,14 @@ if (typeof document !== "undefined") {
     }
     bindStepper("adultsMinus", "adultsPlus", "formAdults", "adults", 1);
     bindStepper("childrenMinus", "childrenPlus", "formChildren", "children", 0);
+    document.getElementById("formName").addEventListener("input", function () {
+      state.name = this.value;
+      renderForm();
+    });
+    document.getElementById("formPhone").addEventListener("input", function () {
+      state.phone = this.value;
+      renderForm();
+    });
     document.getElementById("copyBtn").addEventListener("click", copyTemplate);
 
     fetch("data.json?v=" + Date.now(), { cache: "no-store" })
