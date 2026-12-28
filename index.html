@@ -176,6 +176,19 @@
   }
   .btn:disabled{opacity:.4; cursor:default}
   .btn-copy.copied-ok{background:var(--green); border-color:var(--green); color:#fff}
+  .confirm-check{
+    display:flex; align-items:flex-start; gap:12px; cursor:pointer;
+    background:#fff4e3; border:1.5px solid var(--accent); border-radius:12px;
+    padding:14px; margin-top:14px; font-size:15.5px; line-height:1.55;
+  }
+  .confirm-check input[type="checkbox"]{
+    width:26px; height:26px; flex:none; margin:1px 0 0;
+    accent-color:var(--accent); cursor:pointer;
+  }
+  .confirm-check strong{color:var(--accent2)}
+  .confirm-hint{color:#7c2118; font-size:14px; margin-top:8px; display:none}
+  .confirm-hint.show{display:block}
+  .btn-line.disabled{opacity:.4; cursor:default; pointer-events:none}
   footer{margin-top:34px; text-align:center; color:var(--muted); font-size:13px}
   footer .updated{margin-bottom:4px}
   @media (max-width:380px){
@@ -238,7 +251,7 @@
     <h2><span class="step">3</span>填寫用餐資訊，複製到 LINE 詢問</h2>
     <div class="guide">
       <ol>
-        <li><strong>填好下方資訊</strong>：日期、入座時間、大人與小孩人數、姓名與聯絡電話都可以自己改。</li>
+        <li><strong>填好下方資訊</strong>：日期、入座時間、大人與小孩人數、姓名與聯絡電話都可以自己改，並<strong>勾選確認事項</strong>。</li>
         <li>按「<strong>複製訂位訊息</strong>」按鈕，把訊息複製起來。</li>
         <li>按「<strong>前往 LINE</strong>」，在 LINE 對話框<strong>貼上訊息並傳送</strong>給我們詢問。</li>
         <li><strong>等店家在 LINE 回覆確認</strong>，才算訂位成功；沒收到回覆不算訂好喔。</li>
@@ -299,6 +312,12 @@
 
       <div class="preview-label">訂位訊息預覽（改資訊會即時更新）</div>
       <textarea class="template" id="templateText" readonly rows="6"></textarea>
+
+      <label class="confirm-check" for="agreeCheck">
+        <input id="agreeCheck" type="checkbox">
+        <span><strong>我了解：</strong>月曆僅供參考，實際是否有位以店家 LINE 回覆確認為準；未收到回覆確認，不算訂位成功。當天不開放訂位。</span>
+      </label>
+      <div class="confirm-hint" id="agreeHint">請先勾選上方確認事項，才能複製訊息或前往 LINE。</div>
 
       <div class="actions">
         <button class="btn btn-copy" id="copyBtn" type="button">步驟 2：複製訂位訊息</button>
@@ -370,6 +389,11 @@ function contactBlock(name, phone) {
   return null;
 }
 
+/* 確認事項必勾選：回傳 null（已勾）/ "agree"（未勾） */
+function agreeBlock(checked) {
+  return checked ? null : "agree";
+}
+
 /* 組裝要複製到 LINE 的訂位訊息 */
 function buildBookingMessage(info) {
   var total = info.adults + info.children;
@@ -379,14 +403,14 @@ function buildBookingMessage(info) {
     "日期：" + prettyDateKey(info.dateKey) + "\n" +
     "入座時間：" + info.time + "\n" +
     "人數：大人 " + info.adults + " 位、小孩 " + info.children + " 位，共 " + total + " 位（小朋友已算入）\n" +
-    "我了解月曆僅供參考，實際是否有位以 LINE 回覆確認為準，未收到回覆確認不算訂位成功。";
+    "我已了解實際是否有位以 LINE 回覆確認為準，未收到確認不算訂位成功。";
 }
 
 /* ===== 以下為畫面邏輯 ===== */
 if (typeof document !== "undefined") {
   var state = {
     party: 2,
-    adults: 2, children: 0, time: "18:30", name: "", phone: "",
+    adults: 2, children: 0, time: "18:30", name: "", phone: "", agreed: false,
     data: { updated_at: null, days: {} },
     viewYear: null, viewMonth: null,   /* viewMonth: 0-11 */
     selected: null                     /* "YYYY-MM-DD" */
@@ -499,6 +523,9 @@ if (typeof document !== "undefined") {
     var warning = document.getElementById("formWarning");
     var preview = document.getElementById("templateText");
     var copyBtn = document.getElementById("copyBtn");
+    var lineBtn = document.getElementById("lineBtn");
+    var agreeCheck = document.getElementById("agreeCheck");
+    var agreeHint = document.getElementById("agreeHint");
 
     if (document.activeElement !== dateInput) dateInput.value = state.selected || "";
     timeSelect.value = state.time;
@@ -534,9 +561,13 @@ if (typeof document !== "undefined") {
     } else if (contact === "phone") {
       contactWarn = "聯絡電話格式好像不太對，請確認後重新填寫（至少 8 碼數字）。";
     }
+    var agreeWarn = agreeBlock(state.agreed) ? "請先勾選上方確認事項，才能複製訊息或前往 LINE。" : "";
     var warns = [];
     if (dateWarn) warns.push(dateWarn);
     if (contactWarn) warns.push(contactWarn);
+    if (agreeWarn) warns.push(agreeWarn);
+    agreeCheck.checked = state.agreed;
+    agreeHint.className = agreeWarn ? "confirm-hint show" : "confirm-hint";
 
     if (warns.length) {
       warning.textContent = warns.join(" ");
@@ -555,9 +586,14 @@ if (typeof document !== "undefined") {
       });
     }
     copyBtn.disabled = warns.length > 0;
+    lineBtn.classList.toggle("disabled", warns.length > 0);
+    lineBtn.setAttribute("aria-disabled", warns.length > 0 ? "true" : "false");
+    if (warns.length > 0) { lineBtn.setAttribute("tabindex", "-1"); }
+    else { lineBtn.removeAttribute("tabindex"); }
   }
 
   function copyTemplate() {
+    if (document.getElementById("copyBtn").disabled) return;
     var template = document.getElementById("templateText").value;
     var copyBtn = document.getElementById("copyBtn");
     var msg = document.getElementById("copiedMsg");
@@ -663,6 +699,13 @@ if (typeof document !== "undefined") {
     document.getElementById("formPhone").addEventListener("input", function () {
       state.phone = this.value;
       renderForm();
+    });
+    document.getElementById("agreeCheck").addEventListener("change", function () {
+      state.agreed = this.checked;
+      renderForm();
+    });
+    document.getElementById("lineBtn").addEventListener("click", function (e) {
+      if (this.classList.contains("disabled")) e.preventDefault();
     });
     document.getElementById("copyBtn").addEventListener("click", copyTemplate);
 
