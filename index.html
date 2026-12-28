@@ -7,15 +7,16 @@
 <meta name="description" content="曉璘碳烤可訂日期查詢：先選用餐人數，再看哪幾天可以詢問訂位，實際是否有位以 LINE 回覆確認為準。">
 <style>
   :root{
-    --bg:#171210; --bg2:#211915; --card:#2a201b; --card2:#33261f;
-    --line:#4a382d; --text:#f5ead9; --muted:#c9b299; --accent:#e8833a;
-    --accent2:#ffb347; --green:#7fc97f; --red:#e06c5c; --gray:#9a8a7a;
+    --bg:#faf6f0; --bg2:#ffffff; --card:#ffffff; --card2:#fff1e0;
+    --line:#e4d6c4; --text:#3b2a20; --muted:#75604e; --accent:#b9540d;
+    --accent2:#9a4308; --green:#1e7a34; --red:#b3382c; --gray:#6f655c;
+    color-scheme:light;
     --radius:16px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   body{
     margin:0; font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
-    background:radial-gradient(120% 60% at 50% 0%, #3a2417 0%, var(--bg) 55%) fixed, var(--bg);
+    background:radial-gradient(120% 60% at 50% 0%, #fdeeda 0%, var(--bg) 55%) fixed, var(--bg);
     color:var(--text); line-height:1.6;
   }
   .wrap{max-width:640px; margin:0 auto; padding:20px 16px 48px}
@@ -24,8 +25,8 @@
   header h1{margin:8px 0 2px; font-size:30px; letter-spacing:.14em; color:var(--accent2)}
   header p{margin:0; color:var(--muted); font-size:14px; letter-spacing:.3em}
   .notice{
-    margin-top:18px; background:linear-gradient(180deg,#3d2a1c,#33241a);
-    border:1px solid var(--accent); border-radius:var(--radius); padding:14px 16px; font-size:14.5px;
+    margin-top:18px; background:linear-gradient(180deg,#fff4e3,#ffedd6);
+    border:1px solid #e8b98a; border-radius:var(--radius); padding:14px 16px; font-size:14.5px; box-shadow:0 2px 10px rgba(150,100,50,.08);
   }
   .notice strong{color:var(--accent2)}
   .notice ul{margin:6px 0 0; padding-left:20px}
@@ -34,7 +35,7 @@
   h2{font-size:17px; margin:0 0 10px; letter-spacing:.08em}
   h2 .step{
     display:inline-block; width:24px; height:24px; line-height:24px; text-align:center;
-    background:var(--accent); color:#1c120a; border-radius:50%; font-size:14px; margin-right:8px; vertical-align:-4px;
+    background:var(--accent); color:#fff; border-radius:50%; font-size:14px; margin-right:8px; vertical-align:-4px;
   }
   .hint{color:var(--muted); font-size:13.5px; margin:-4px 0 10px}
   .party-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:8px}
@@ -43,8 +44,8 @@
     border-radius:12px; padding:12px 0; font-size:16px; cursor:pointer; font-family:inherit;
   }
   .party-btn small{display:block; font-size:11px; color:var(--muted)}
-  .party-btn.active{background:var(--accent); border-color:var(--accent); color:#1c120a; font-weight:700}
-  .party-btn.active small{color:#4a2c14}
+  .party-btn.active{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700}
+  .party-btn.active small{color:#ffe3c7}
   .party-custom{display:flex; gap:8px; margin-top:10px; align-items:center}
   .party-custom label{font-size:14.5px; color:var(--muted); white-space:nowrap}
   .party-custom input{
@@ -55,7 +56,7 @@
     appearance:none; border:1px solid var(--accent); background:transparent; color:var(--accent2);
     border-radius:12px; padding:11px 18px; font-size:15px; cursor:pointer; font-family:inherit; white-space:nowrap;
   }
-  .party-custom button.active{background:var(--accent); color:#1c120a; font-weight:700}
+  .party-custom button.active{background:var(--accent); color:#fff; font-weight:700}
   .cal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
   .cal-title{font-size:19px; font-weight:700; letter-spacing:.06em}
   .nav-btn{
@@ -66,7 +67,7 @@
   .weekdays,.days{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
   .weekdays div{text-align:center; font-size:13px; color:var(--muted); padding:4px 0}
   .weekdays div:first-child{color:var(--red)}
-  .weekdays div:last-child{color:#8fb8dd}
+  .weekdays div:last-child{color:#2f6690}
   .day{
     appearance:none; font-family:inherit; border:1px solid var(--line); background:var(--card);
     color:var(--text); border-radius:12px; padding:8px 2px 7px; cursor:pointer; min-height:64px;
@@ -76,10 +77,12 @@
   .day .tag{font-size:11px; line-height:1.25; text-align:center}
   .day.empty{visibility:hidden; cursor:default}
   .day.past{opacity:.32; cursor:default}
-  .day.today{border-color:var(--accent2); background:#3a2c1e}
+  .day.today{border-color:var(--accent); background:#fff0d6; border-width:1.5px}
   .day.today .tag{color:var(--accent2)}
   .day.open .tag{color:var(--green)}
-  .day.open{border-color:#476b47}
+  .day.open{border-color:#a9cfa9; background:#eef7ee}
+  .day.full{background:#f9efed}
+  .day.closed{background:#f2eee9}
   .day.full .tag{color:var(--red)}
   .day.closed .tag{color:var(--gray)}
   .day.selected{outline:2px solid var(--accent); outline-offset:-2px; background:var(--card2)}
@@ -90,7 +93,7 @@
   .legend .l-closed::before{color:var(--gray)}
   .legend .l-today::before{color:var(--accent2)}
   .detail{
-    margin-top:22px; background:var(--card); border:1px solid var(--line);
+    margin-top:22px; background:var(--card); border:1px solid var(--line); box-shadow:0 2px 12px rgba(150,100,50,.07);
     border-radius:var(--radius); padding:18px 16px; display:none;
   }
   .detail.show{display:block}
@@ -106,10 +109,10 @@
     font-size:16.5px; font-weight:700; cursor:pointer; font-family:inherit; width:100%;
   }
   .btn-copy{background:transparent; border:1.5px solid var(--accent); color:var(--accent2)}
-  .btn-line{background:#06c755; border:none; color:#fff}
+  .btn-line{background:#04823a; border:none; color:#fff}
   .copied{color:var(--green); font-size:14px; text-align:center; min-height:20px; margin-top:8px}
   .guide{
-    background:linear-gradient(180deg,#3d2a1c,#33241a); border:1.5px solid var(--accent);
+    background:linear-gradient(180deg,#fff4e3,#ffedd6); border:1.5px solid var(--accent);
     border-radius:var(--radius); padding:14px 16px; margin-bottom:16px;
   }
   .guide ol{margin:0; padding:0; list-style:none; counter-reset:guide}
@@ -119,11 +122,11 @@
   .guide li::before{
     content:counter(guide); position:absolute; left:0; top:5px; width:28px; height:28px;
     line-height:28px; text-align:center; border-radius:50%;
-    background:var(--accent); color:#1c120a; font-weight:800; font-size:15px;
+    background:var(--accent); color:#fff; font-weight:800; font-size:15px;
   }
   .guide strong{color:var(--accent2)}
   .form-card{
-    background:var(--card); border:1px solid var(--line);
+    background:var(--card); border:1px solid var(--line); box-shadow:0 2px 12px rgba(150,100,50,.07);
     border-radius:var(--radius); padding:18px 16px;
   }
   .field{margin-bottom:16px}
@@ -132,7 +135,7 @@
   .field input[type="date"], .field select{
     width:100%; background:var(--bg2); border:1px solid var(--line); color:var(--text);
     border-radius:12px; padding:13px 12px; font-size:16.5px; font-family:inherit;
-    color-scheme:dark;
+    color-scheme:light;
   }
   .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
   .stepper{display:flex; align-items:center; gap:8px}
@@ -153,7 +156,7 @@
   }
   .total-line strong{color:var(--accent2); font-size:19px}
   .form-warning{
-    display:none; background:#40231d; border:1px solid var(--red); color:#ffd9d2;
+    display:none; background:#fdecea; border:1px solid #e5a49c; color:#7c2118;
     border-radius:12px; padding:12px 14px; font-size:15px; margin-bottom:14px;
   }
   .form-warning.show{display:block}
@@ -162,7 +165,7 @@
     width:100%; font-family:inherit; color:var(--text); resize:vertical; min-height:132px;
   }
   .btn:disabled{opacity:.4; cursor:default}
-  .btn-copy.copied-ok{background:var(--green); border-color:var(--green); color:#10240f}
+  .btn-copy.copied-ok{background:var(--green); border-color:var(--green); color:#fff}
   footer{margin-top:34px; text-align:center; color:var(--muted); font-size:13px}
   footer .updated{margin-bottom:4px}
   @media (max-width:380px){

@@ -7,15 +7,16 @@
 <meta name="description" content="曉璘碳烤附近停車場資訊：海安路地下停車場、西門圓環停車場，含費率與 Google 地圖導航。">
 <style>
   :root{
-    --bg:#171210; --bg2:#211915; --card:#2a201b; --card2:#33261f;
-    --line:#4a382d; --text:#f5ead9; --muted:#c9b299; --accent:#e8833a;
-    --accent2:#ffb347; --green:#7fc97f; --red:#e06c5c; --gray:#9a8a7a;
+    --bg:#faf6f0; --bg2:#ffffff; --card:#ffffff; --card2:#fff1e0;
+    --line:#e4d6c4; --text:#3b2a20; --muted:#75604e; --accent:#b9540d;
+    --accent2:#9a4308; --green:#1e7a34; --red:#b3382c; --gray:#6f655c;
+    color-scheme:light;
     --radius:16px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   body{
     margin:0; font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
-    background:radial-gradient(120% 60% at 50% 0%, #3a2417 0%, var(--bg) 55%) fixed, var(--bg);
+    background:radial-gradient(120% 60% at 50% 0%, #fdeeda 0%, var(--bg) 55%) fixed, var(--bg);
     color:var(--text); line-height:1.6;
   }
   .wrap{max-width:640px; margin:0 auto; padding:20px 16px 48px}
@@ -24,18 +25,18 @@
   header h1{margin:8px 0 2px; font-size:30px; letter-spacing:.14em; color:var(--accent2)}
   header p{margin:0; color:var(--muted); font-size:14px; letter-spacing:.14em}
   .notice{
-    margin-top:18px; background:linear-gradient(180deg,#3d2a1c,#33241a);
-    border:1px solid var(--accent); border-radius:var(--radius); padding:14px 16px; font-size:14.5px;
+    margin-top:18px; background:linear-gradient(180deg,#fff4e3,#ffedd6);
+    border:1px solid #e8b98a; border-radius:var(--radius); padding:14px 16px; font-size:14.5px; box-shadow:0 2px 10px rgba(150,100,50,.08);
   }
   .notice strong{color:var(--accent2)}
   section{margin-top:22px}
   .park-card{
-    background:var(--card); border:1px solid var(--line);
+    background:var(--card); border:1px solid var(--line); box-shadow:0 2px 12px rgba(150,100,50,.07);
     border-radius:var(--radius); padding:20px 18px; margin-bottom:18px;
   }
-  .park-card.recommend{border:1.5px solid var(--accent); background:linear-gradient(180deg,#33261f,#2a201b)}
+  .park-card.recommend{border:1.5px solid #e8b98a; background:linear-gradient(180deg,#fff7ec,#ffffff)}
   .badge{
-    display:inline-block; background:var(--accent); color:#1c120a; font-weight:800;
+    display:inline-block; background:var(--accent); color:#fff; font-weight:800;
     font-size:13px; border-radius:999px; padding:3px 12px; margin-bottom:10px; letter-spacing:.08em;
   }
   .park-card h2{margin:0 0 4px; font-size:22px; letter-spacing:.06em}
@@ -48,8 +49,8 @@
   .info .k{flex:none; width:76px; color:var(--accent2); font-weight:700}
   .info .v{flex:1}
   .tip{
-    background:var(--bg2); border:1px dashed var(--line); border-radius:12px;
-    padding:12px 14px; font-size:14.5px; margin:14px 0 4px; color:var(--muted);
+    background:#faf1e6; border:1px dashed #e0c9a8; border-radius:12px;
+    padding:12px 14px; font-size:14.5px; margin:14px 0 4px; color:#6b5747;
   }
   .tip strong{color:var(--accent2)}
   .actions{display:flex; flex-direction:column; gap:10px; margin-top:16px}
@@ -57,8 +58,8 @@
     display:block; text-align:center; text-decoration:none; border-radius:14px; padding:15px;
     font-size:16.5px; font-weight:700; cursor:pointer; font-family:inherit; width:100%;
   }
-  .btn-nav{background:var(--accent); border:none; color:#1c120a}
-  .btn-line{background:#06c755; border:none; color:#fff}
+  .btn-nav{background:var(--accent); border:none; color:#fff}
+  .btn-line{background:#04823a; border:none; color:#fff}
   .btn-back{background:transparent; border:1.5px solid var(--accent); color:var(--accent2)}
   footer{margin-top:34px; text-align:center; color:var(--muted); font-size:13px}
   footer p{margin:4px 0}
