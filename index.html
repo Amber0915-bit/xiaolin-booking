@@ -215,7 +215,7 @@
     <div class="days" id="days"></div>
     <div class="legend">
       <span class="l-open">可詢問（待 LINE 確認）</span>
-      <span class="l-full">額滿</span>
+      <span class="l-full">客滿</span>
       <span class="l-closed">公休</span>
       <span class="l-today">當天不開放</span>
     </div>
@@ -239,7 +239,7 @@
       </div>
 
       <div class="field">
-        <label for="formTime">入座時間 <span class="sub">（請選 18:00–19:00 之間）</span></label>
+        <label for="formTime">入座時間（18:00–19:00）<span class="sub">請選擇入座時間</span></label>
         <select id="formTime">
           <option value="18:00">18:00</option>
           <option value="18:15">18:15</option>
@@ -293,80 +293,22 @@
 "use strict";
 /* ===== 純邏輯（可獨立測試） ===== */
 var LINE_URL = "https://lin.ee/qTnjCFSn";
-/* 桌型：2位桌x3、3-4位桌x1、10位桌x2、12位桌x1 */
-var TABLES = [2, 2, 2, 4, 10, 10, 12];
-var MAX_GROUPS = 6;
-
-/* 一組客人可以坐哪些桌（回傳桌子容量陣列的判斷函式） */
-function tableFits(party, capacity) {
-  if (party <= 2) return capacity === 2;        /* 2位只能坐2位桌，不往大桌 */
-  if (party <= 4) return capacity >= 4;          /* 3-4位可往大桌 */
-  if (party <= 10) return capacity >= 10;
-  if (party <= 12) return capacity >= 12;
-  return false;                                  /* 超過12位要分兩桌，另行處理 */
-}
-
-/* 把既有訂位組別排進桌子，回傳剩下的空桌容量陣列；排不下回傳 null */
-function remainingTables(groups) {
-  var free = TABLES.slice();
-  var sorted = groups.slice().sort(function (a, b) { return b - a; }); /* 大組先排 */
-  for (var i = 0; i < sorted.length; i++) {
-    var party = sorted[i];
-    if (party > 12) {
-      /* 既有大團體佔兩張大桌：挑能容納的最小兩張大桌組合 */
-      var pair = pickLargePair(free, party);
-      if (!pair) return null;
-      removeTables(free, pair);
-    } else {
-      /* 挑能坐的最小桌 */
-      var best = -1;
-      for (var j = 0; j < free.length; j++) {
-        if (tableFits(party, free[j]) && (best === -1 || free[j] < free[best])) best = j;
-      }
-      if (best === -1) return null;
-      free.splice(best, 1);
-    }
-  }
-  return free;
-}
-
-function removeTables(free, caps) {
-  caps.forEach(function (cap) {
-    var idx = free.indexOf(cap);
-    if (idx !== -1) free.splice(idx, 1);
-  });
-}
-
-/* 超過12位分兩張大桌：需要兩張空的大桌（10位桌或12位桌）且總容量足夠 */
-function pickLargePair(free, party) {
-  var large = free.filter(function (c) { return c >= 10; }).sort(function (a, b) { return a - b; });
-  for (var i = 0; i < large.length; i++) {
-    for (var j = i + 1; j < large.length; j++) {
-      if (large[i] + large[j] >= party) return [large[i], large[j]];
-    }
-  }
-  return null;
-}
-
 /*
  * 判斷某天對某人數的狀態：
- * 回傳 "open"（可詢問）/ "full"（額滿）/ "closed"（公休）
- * dayData: {groups:[人數...], manual:"open"|"full"|"closed"|null} 或 undefined
+ * 回傳 "open"（可詢問）/ "full"（客滿）/ "closed"（公休）
+ * dayData: {fits:[true/false x24，index0=1位...index23=24位],
+ *           manual:"open"|"full"|"closed"|null} 或 undefined（無資料預設可詢問）
+ * 空位由店家端預先計算，頁面不含已訂組數資訊。
  */
 function dayStatus(dayData, party) {
-  var groups = (dayData && dayData.groups) || [];
-  var manual = dayData && dayData.manual;
-  if (manual === "closed") return "closed";
-  if (manual === "full") return "full";
-  if (manual === "open") return "open";
-  if (groups.length >= MAX_GROUPS) return "full";   /* 滿6組一定額滿 */
-  var free = remainingTables(groups);
-  if (!free) return "full";                          /* 既有訂位已排不下 */
-  if (party > 12) return pickLargePair(free, party) ? "open" : "full";
-  for (var i = 0; i < free.length; i++) {
-    if (tableFits(party, free[i])) return "open";
+  if (!dayData) return "open";
+  if (dayData.manual === "closed") return "closed";
+  if (dayData.manual === "full") return "full";
+  if (dayData.manual === "open") return "open";
+  if (Array.isArray(dayData.fits)) {
+    return dayData.fits[party - 1] ? "open" : "full";
   }
-  return "full";
+  return "open";
 }
 
 var WEEK_NAMES = ["日", "一", "二", "三", "四", "五", "六"];
@@ -482,7 +424,7 @@ if (typeof document !== "undefined") {
       box.appendChild(empty);
     }
     var labels = {
-      open: "可詢問", full: "額滿", closed: "公休",
+      open: "可詢問", full: "客滿", closed: "公休",
       today: "不開放", past: ""
     };
     for (var d = 1; d <= daysInMonth; d++) {
@@ -540,7 +482,7 @@ if (typeof document !== "undefined") {
     } else {
       var st = statusOf(state.selected);
       if (st === "full") {
-        warnText = prettyDate(state.selected) + " 以 " + state.party + " 位查詢目前顯示「額滿」。請換個日期或調整人數；實際狀況仍以 LINE 回覆為準。";
+        warnText = prettyDate(state.selected) + " 以 " + state.party + " 位查詢目前顯示「客滿」。請換個日期或調整人數；實際狀況仍以 LINE 回覆為準。";
       } else if (st === "closed") {
         warnText = prettyDate(state.selected) + " 是公休日，請換個日期詢問。";
       }
