@@ -194,6 +194,7 @@
       <li>資料未即時更新時，仍以 LINE 回覆為準。</li>
       <li>半夜留言會依序回覆，請耐心等候，不要重複傳送。</li>
       <li><strong>當天不開放訂位</strong>，請提前詢問之後的日期。</li>
+      <li id="openRangeNotice"><strong>目前開放訂位至下下個月底</strong>，之後月份將於下個月開放。</li>
     </ul>
   </div>
 
@@ -225,7 +226,7 @@
 
   <section>
     <h2><span class="step">2</span>看月曆，選擇用餐日期</h2>
-    <p class="hint">月曆會依上方總人數顯示哪幾天可以詢問；改人數，月曆會馬上更新。</p>
+    <p class="hint">月曆會依上方總人數顯示哪幾天可以詢問；改人數，月曆會馬上更新。<span id="openRangeHint"></span></p>
     <div class="cal-head">
       <button class="nav-btn" id="prevMonth" type="button" aria-label="上個月">‹</button>
       <div class="cal-title" id="calTitle"></div>
@@ -341,14 +342,29 @@ function prettyDateKey(key) {
 }
 
 /*
+ * 開放訂位範圍：永遠只開放當月＋下一個月＋再下一個月（共三個月），
+ * 依台北日期自動滾動。例如 2026/12 開放至 2027/2 月底，
+ * 到了 2027/1 自動開放至 2027/3 月底。
+ * 回傳開放範圍最後一天 "YYYY-MM-DD"
+ */
+function openRangeEndKey(todayKey) {
+  var p = todayKey.split("-").map(Number);
+  var end = new Date(Date.UTC(p[0], p[1] - 1 + 3, 0)); /* 當月+2 的最後一天 */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  return end.getUTCFullYear() + "-" + pad2(end.getUTCMonth() + 1) + "-" + pad2(end.getUTCDate());
+}
+
+/*
  * 檢查訂位日期是否可產生訊息：
  * 回傳 null（可以）/ "empty"（未選）/ "past"（過去）/ "today"（當天不開放）
+ *      / "notopen"（超出開放範圍，該月份尚未開放）
  * todayKey 為台北當天日期 "YYYY-MM-DD"
  */
 function bookingDateBlock(dateKey, todayKey) {
   if (!dateKey) return "empty";
   if (dateKey < todayKey) return "past";
   if (dateKey === todayKey) return "today";
+  if (dateKey > openRangeEndKey(todayKey)) return "notopen";
   return null;
 }
 
@@ -391,7 +407,7 @@ if (typeof document !== "undefined") {
     viewYear: null, viewMonth: null,   /* viewMonth: 0-11 */
     selected: null                     /* "YYYY-MM-DD" */
   };
-  var MIN_MONTH_OFFSET = 0, MAX_MONTH_OFFSET = 5;  /* 當月起可看 6 個月 */
+  var MIN_MONTH_OFFSET = 0, MAX_MONTH_OFFSET = 2;  /* 只開放當月起 3 個月（當月＋下月＋下下月） */
 
   function todayTaipei() {
     var parts = new Intl.DateTimeFormat("en-CA", {
@@ -494,6 +510,9 @@ if (typeof document !== "undefined") {
       dateWarn = "當天不開放訂位。我們不接受當天訂位，請選擇之後的日期詢問，謝謝配合。";
     } else if (block === "past") {
       dateWarn = "這個日期已經過去了，請選擇之後的日期。";
+    } else if (block === "notopen") {
+      var endP = openRangeEndKey(todayTaipei()).split("-").map(Number);
+      dateWarn = "該月份尚未開放訂位，目前開放至 " + endP[0] + " 年 " + endP[1] + " 月底，請於下個月再查詢。";
     } else {
       var st = statusOf(state.selected);
       if (st === "full") {
@@ -582,8 +601,18 @@ if (typeof document !== "undefined") {
   }
 
   function init() {
-    var t = todayTaipei().split("-").map(Number);
+    var today = todayTaipei();
+    var t = today.split("-").map(Number);
     state.viewYear = t[0]; state.viewMonth = t[1] - 1;
+    /* 開放範圍提示（動態：當月+2 月底）與日期欄 min/max */
+    var endKey = openRangeEndKey(today);
+    var endP = endKey.split("-").map(Number);
+    var rangeText = "目前開放訂位至 " + endP[0] + " 年 " + endP[1] + " 月底，之後月份將於下個月開放。";
+    document.getElementById("openRangeNotice").innerHTML = "<strong>" + rangeText + "</strong>";
+    document.getElementById("openRangeHint").textContent = rangeText;
+    var dateInput = document.getElementById("formDate");
+    dateInput.min = today;
+    dateInput.max = endKey;
     renderCalendar(); renderForm();
 
     document.getElementById("prevMonth").addEventListener("click", function () {
