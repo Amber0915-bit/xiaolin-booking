@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曉璘碳烤｜附近停車場</title>
+<meta name="description" content="曉璘碳烤附近停車場資訊：海安路地下停車場、西門圓環停車場，含費率與 Google 地圖導航。">
+<style>
+  :root{
+    --bg:#171210; --bg2:#211915; --card:#2a201b; --card2:#33261f;
+    --line:#4a382d; --text:#f5ead9; --muted:#c9b299; --accent:#e8833a;
+    --accent2:#ffb347; --green:#7fc97f; --red:#e06c5c; --gray:#9a8a7a;
+    --radius:16px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{
+    margin:0; font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:radial-gradient(120% 60% at 50% 0%, #3a2417 0%, var(--bg) 55%) fixed, var(--bg);
+    color:var(--text); line-height:1.6;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:20px 16px 48px}
+  header{text-align:center; padding:18px 0 6px}
+  header .flame{font-size:34px; line-height:1}
+  header h1{margin:8px 0 2px; font-size:30px; letter-spacing:.14em; color:var(--accent2)}
+  header p{margin:0; color:var(--muted); font-size:14px; letter-spacing:.14em}
+  .notice{
+    margin-top:18px; background:linear-gradient(180deg,#3d2a1c,#33241a);
+    border:1px solid var(--accent); border-radius:var(--radius); padding:14px 16px; font-size:14.5px;
+  }
+  .notice strong{color:var(--accent2)}
+  section{margin-top:22px}
+  .park-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px 18px; margin-bottom:18px;
+  }
+  .park-card.recommend{border:1.5px solid var(--accent); background:linear-gradient(180deg,#33261f,#2a201b)}
+  .badge{
+    display:inline-block; background:var(--accent); color:#1c120a; font-weight:800;
+    font-size:13px; border-radius:999px; padding:3px 12px; margin-bottom:10px; letter-spacing:.08em;
+  }
+  .park-card h2{margin:0 0 4px; font-size:22px; letter-spacing:.06em}
+  .park-card .addr{color:var(--muted); font-size:14.5px; margin:0 0 14px}
+  .info{list-style:none; margin:0 0 6px; padding:0}
+  .info li{
+    display:flex; gap:10px; padding:9px 0; border-top:1px dashed var(--line); font-size:15.5px;
+  }
+  .info li:first-child{border-top:none}
+  .info .k{flex:none; width:76px; color:var(--accent2); font-weight:700}
+  .info .v{flex:1}
+  .tip{
+    background:var(--bg2); border:1px dashed var(--line); border-radius:12px;
+    padding:12px 14px; font-size:14.5px; margin:14px 0 4px; color:var(--muted);
+  }
+  .tip strong{color:var(--accent2)}
+  .actions{display:flex; flex-direction:column; gap:10px; margin-top:16px}
+  .btn{
+    display:block; text-align:center; text-decoration:none; border-radius:14px; padding:15px;
+    font-size:16.5px; font-weight:700; cursor:pointer; font-family:inherit; width:100%;
+  }
+  .btn-nav{background:var(--accent); border:none; color:#1c120a}
+  .btn-line{background:#06c755; border:none; color:#fff}
+  .btn-back{background:transparent; border:1.5px solid var(--accent); color:var(--accent2)}
+  footer{margin-top:34px; text-align:center; color:var(--muted); font-size:13px}
+  footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="flame">🅿️</div>
+    <h1>附近停車場</h1>
+    <p>曉璘碳烤｜台南市中西區國華街三段203號</p>
+  </header>
+
+  <div class="notice">
+    開車來的客人，建議優先停 <strong>海安路地下停車場</strong>，車位多、24 小時營業，步行到店很方便。
+  </div>
+
+  <section>
+    <article class="park-card recommend">
+      <span class="badge">推薦首選</span>
+      <h2>海安路地下停車場</h2>
+      <p class="addr">台南市中西區海安路一段188號 B1–B2</p>
+      <ul class="info">
+        <li><span class="k">營業時間</span><span class="v">24 小時營業</span></li>
+        <li><span class="k">車位</span><span class="v">約 933 個小型車位，限高 2.1 公尺</span></li>
+        <li><span class="k">設施</span><span class="v">設有電動車充電</span></li>
+        <li><span class="k">費率</span><span class="v">平日每半小時 10 元（當日最高 200 元）<br>假日每半小時 15 元（當日最高 300 元）</span></li>
+        <li><span class="k">入口</span><span class="v">入口位於海安路沿線</span></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%B7%E5%AE%89%E8%B7%AF%E5%9C%B0%E4%B8%8B%E5%81%9C%E8%BB%8A%E5%A0%B4+%E5%8F%B0%E5%8D%97" target="_blank" rel="noopener">Google 地圖導航</a>
+      </div>
+    </article>
+
+    <article class="park-card">
+      <h2>西門圓環停車場</h2>
+      <p class="addr">台南市中西區西門圓環（路邊停車格，圓環四面皆可停）</p>
+      <ul class="info">
+        <li><span class="k">收費時間</span><span class="v">08:00–22:00</span></li>
+        <li><span class="k">費率</span><span class="v">第一小時 20 元、第二小時起每小時 30 元<br>22:00 後至隔日 08:00 免費</span></li>
+      </ul>
+      <div class="tip">
+        <strong>提醒：</strong>車位有限，假日與用餐尖峰較難停，建議優先考慮海安路地下停車場。
+      </div>
+      <div class="actions">
+        <a class="btn btn-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%A5%BF%E9%96%80%E5%9C%93%E7%92%B0%E5%81%9C%E8%BB%8A%E5%A0%B4+%E5%8F%B0%E5%8D%97" target="_blank" rel="noopener">Google 地圖導航</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="actions">
+    <a class="btn btn-back" href="index.html">回可訂日查詢</a>
+    <a class="btn btn-line" href="https://lin.ee/qTnjCFSn" target="_blank" rel="noopener">用 LINE 聯絡我們</a>
+  </div>
+
+  <footer>
+    <p>費率與營業時間以現場公告為準。</p>
+    <p>曉璘碳烤｜台南市中西區國華街三段203號</p>
+  </footer>
+</div>
+</body>
+</html>
