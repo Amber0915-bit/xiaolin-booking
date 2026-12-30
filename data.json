@@ -1,35 +1,6 @@
 {
-  "updated_at": "2026-12-30T12:41:07Z",
+  "updated_at": "2026-12-30T16:56:03Z",
   "days": {
-    "2026-12-30": {
-      "fits": [
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "manual": "full"
-    },
     "2026-12-31": {
       "fits": [
         false,
