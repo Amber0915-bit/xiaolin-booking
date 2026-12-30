@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T04:56:11Z",
+  "updated_at": "2026-12-30T06:36:53Z",
   "days": {
     "2026-12-30": {
       "fits": [
@@ -692,6 +692,35 @@
         false,
         false,
         false,
+        false,
+        false
+      ],
+      "manual": null
+    },
+    "2027-01-31": {
+      "fits": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
         false,
         false
       ],
