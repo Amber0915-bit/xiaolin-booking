@@ -389,11 +389,11 @@ function agreeBlock(checked) {
 /* 組裝要複製到 LINE 的訂位訊息 */
 function buildBookingMessage(info) {
   var total = info.adults + info.children;
-  return "用餐日期:" + prettyDateKey(info.dateKey) + "\n" +
-    "用餐時間:" + info.time + "\n" +
-    "人數:大人 " + info.adults + " 位、小孩 " + info.children + " 位，共 " + total + " 位\n" +
-    "姓名:" + ((info.name || "").trim() || "（未填）") + "\n" +
-    "電話:" + ((info.phone || "").trim() || "（未填）");
+  return "用餐日期：" + prettyDateKey(info.dateKey) + "\n" +
+    "用餐時間：" + info.time + "\n" +
+    "人數：大人 " + info.adults + " 位、小孩 " + info.children + " 位，共 " + total + " 位\n" +
+    "姓名：" + ((info.name || "").trim() || "（未填）") + "\n" +
+    "電話：" + ((info.phone || "").trim() || "（未填）");
 }
 
 /* ===== 以下為畫面邏輯 ===== */
