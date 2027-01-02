@@ -390,8 +390,8 @@ function agreeBlock(checked) {
 function buildBookingMessage(info) {
   var total = info.adults + info.children;
   var people = info.children > 0
-    ? "大人 " + info.adults + " 位、小孩 " + info.children + " 位，共 " + total + " 位"
-    : "大人 " + info.adults + " 位，共 " + total + " 位";
+    ? "大人 " + info.adults + " 位、小孩 " + info.children + " 位"
+    : "大人 " + info.adults + " 位";
   return "用餐日期：" + prettyDateKey(info.dateKey) + "\n" +
     "用餐時間：" + info.time + "\n" +
     "人數：" + people + "\n" +
